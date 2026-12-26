@@ -7,9 +7,6 @@ import {
   BookOpen, Laptop, Clock, MessageSquare 
 } from "lucide-react"
 
-// Native service hooks
-import { submitContactPageForm } from "@/services/leads"
-import { sendEmailNotification } from "@/services/notify"
 import { classEcosystemData, ClassEcosystem, ProgramTier } from "./program-data"
 
 export default function HomePrograms() {
@@ -30,6 +27,10 @@ export default function HomePrograms() {
 
     try {
       setLoading(true)
+      const [{ submitContactPageForm }, { sendEmailNotification }] = await Promise.all([
+        import("@/services/leads"),
+        import("@/services/notify"),
+      ])
       const isVectorTrack = activeModalProgram?.name.includes("VECTOR")
 
       const payloadData = {

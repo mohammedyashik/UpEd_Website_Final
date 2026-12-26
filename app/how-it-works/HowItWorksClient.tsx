@@ -117,7 +117,7 @@ export default function HowItWorksClient() {
 
             <div className="mt-6 md:mt-0">
               <Image 
-                src="/images/how-it-works/student-mentor.jpg" 
+                src="/images/how-it-works/student-mentor.webp" 
                 alt="UpEd Learning Solutions Framework" 
                 width={720}
                 height={540}
@@ -135,7 +135,7 @@ export default function HowItWorksClient() {
           <div className="grid items-center gap-8 md:gap-16 lg:grid-cols-2">
             <div>
               <Image 
-                src="/images/how-it-works/parent-concern.jpg" 
+                src="/images/how-it-works/parent-concern.webp" 
                 alt="Parent Academic Concern Tracking" 
                 width={720}
                 height={540}
@@ -181,7 +181,7 @@ export default function HowItWorksClient() {
             </div>
             <div className="order-1 lg:order-2">
               <Image 
-                src="/images/how-it-works/parent-review.jpg" 
+                src="/images/how-it-works/parent-review.webp" 
                 alt="Child Learning Metric Evaluation Assessment" 
                 width={720}
                 height={540}
@@ -198,7 +198,7 @@ export default function HowItWorksClient() {
           <div className="grid items-center gap-8 md:gap-16 lg:grid-cols-2">
             <div>
               <Image 
-                src="/images/how-it-works/mentor-profile.jpg" 
+                src="/images/how-it-works/mentor-profile.webp" 
                 alt="Elite Subject Matter Expert Mentor Matching" 
                 width={720}
                 height={540}
@@ -244,7 +244,7 @@ export default function HowItWorksClient() {
             </div>
             <div className="order-1 lg:order-2">
               <Image 
-                src="/images/how-it-works/student-mentor.jpg" 
+                src="/images/how-it-works/student-mentor.webp" 
                 alt="One to One Live Conceptual Classes" 
                 width={720}
                 height={540}
@@ -261,7 +261,7 @@ export default function HowItWorksClient() {
           <div className="grid items-center gap-8 md:gap-16 lg:grid-cols-2">
             <div>
               <Image 
-                src="/images/how-it-works/guided-practice.jpg" 
+                src="/images/how-it-works/guided-practice.webp" 
                 alt="Structured Homework Sheets Guided Practice" 
                 width={720}
                 height={540}
@@ -306,7 +306,7 @@ export default function HowItWorksClient() {
             </div>
             <div className="order-1 lg:order-2">
               <Image 
-                src="/images/how-it-works/student-assessment.jpg" 
+                src="/images/how-it-works/student-assessment.webp" 
                 alt="Monthly Analytical Testing Review" 
                 width={720}
                 height={540}
@@ -323,7 +323,7 @@ export default function HowItWorksClient() {
           <div className="grid items-center gap-8 md:gap-16 lg:grid-cols-2">
             <div>
               <Image 
-                src="/images/how-it-works/mentor-parent-review.jpg" 
+                src="/images/how-it-works/mentor-parent-review.webp" 
                 alt="Transparent Parent Mentor Consultation Meetings" 
                 width={720}
                 height={540}

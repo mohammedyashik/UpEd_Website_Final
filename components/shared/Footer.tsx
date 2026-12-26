@@ -24,7 +24,7 @@ export default function Footer({ onBookClick }: FooterProps) {
           {/* BRAND PILLAR */}
           <div>
             <div className="flex items-center gap-3">
-              <img src="/logos/uped-logo.png" alt="UpEd Logo" className="h-12 w-auto" />
+              <img src="/logos/uped-logo.webp" alt="UpEd Logo" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-auto" />
               <div>
                 <h2 className="text-2xl font-black text-white">UpEd</h2>
                 <p className="text-sm text-orange-400">Personalized Academic Excellence</p>
@@ -51,6 +51,7 @@ export default function Footer({ onBookClick }: FooterProps) {
             <div className="mt-5 grid gap-4">
               <a href="/" className="text-sm text-zinc-400 transition hover:text-orange-400">Home</a>
               <a href="/programs" className="text-sm text-zinc-400 transition hover:text-orange-400">Programs</a>
+              <a href="/madurai" className="text-sm text-zinc-400 transition hover:text-orange-400">Madurai Home Tuition</a>
               <a href="/about" className="text-sm text-zinc-400 transition hover:text-orange-400">About</a>
               <a href="/contact" className="text-sm text-zinc-400 transition hover:text-orange-400">Contact</a>
               <a href="/faq" className="text-sm text-zinc-400 transition hover:text-orange-400">FAQ</a>

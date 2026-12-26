@@ -76,6 +76,7 @@ export default function LeadModal({
       return
     }
 
+
     const lastLeadPhone = localStorage.getItem("uped_last_lead_phone")
     const lastLeadTime = localStorage.getItem("uped_last_lead_time")
 
@@ -144,12 +145,8 @@ export default function LeadModal({
       })
       setSuccess(true)
 
-      setTimeout(() => {
-        setSuccess(false)
-        setParentName("")
-        setPhone("")
-        onClose()
-      }, 3000)
+      setParentName("")
+      setPhone("")
     } catch (error) {
       console.error(error)
     } finally {
@@ -169,8 +166,6 @@ Learning Mode: ${mode === "home" ? "Home Tuition" : "Online Tuition"}
 Selected Plan: ${plan?.plan || "General Enquiry"}
 Plan Fee: ${plan?.fee || "To Be Discussed"}
 Phone: ${phone}
-UTM Source: ${utmSource}
-UTM Campaign: ${utmCampaign}
 
 Please help me get started with a free trial class.`
     )
@@ -184,21 +179,27 @@ Please help me get started with a free trial class.`
           <p className="text-zinc-400 mt-3">
             Our advisor can help you choose the right tutor and schedule your free trial class. Continue on WhatsApp to get started instantly.
           </p>
+          <div className="mt-4 rounded-2xl border border-green-500/20 bg-green-500/10 p-3 text-sm text-green-400">
+            Thank you for your interest in UpEd. Click the WhatsApp button below and our academic advisor will help you schedule your free trial class.
+          </div>
 
           <a
             href={`https://wa.me/919443594438?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-flex rounded-2xl bg-green-500 px-6 py-3 font-black text-black"
-            onClick={() =>
+            onClick={() => {
               trackEvent("click_whatsapp", {
                 class: gradeData.className,
                 plan: plan?.plan || "General Enquiry",
                 mode,
               })
-            }
+
+              setSuccess(false)
+              onClose()
+            }}
           >
-            Continue on WhatsApp
+            Chat With Academic Advisor
           </a>
         </div>
       </div>
@@ -272,6 +273,7 @@ Please help me get started with a free trial class.`
             required
             maxLength={10}
           />
+
 
           {error && (
             <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">

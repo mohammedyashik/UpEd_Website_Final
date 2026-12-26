@@ -4,14 +4,14 @@ const testimonials = [
   {
     name: "Priya Raman",
     role: "Parent of Class 5 Student",
-    image: "/images/testimonials/family-success.jpg",
+    image: "/images/testimonials/family-success.webp",
     quote:
       "UpEd completely changed the way our daughter studies. The mentor support, regular monitoring, and personal attention improved both her confidence and academic performance within months.",
   },
   {
     name: "Arjun K",
     role: "Class 8 Student",
-    image: "/images/testimonials/home-tuition.jpg",
+    image: "/images/testimonials/home-tuition.webp",
     quote:
       "Before UpEd, I struggled to stay consistent. My mentor helped me build discipline, improve marks, and actually enjoy learning again.",
   },
@@ -108,6 +108,10 @@ export default function TestimonialsSection() {
                 <img
                   src={testimonial.image}
                   alt={testimonial.name}
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  decoding="async"
                   className="
                     h-full
                     w-full

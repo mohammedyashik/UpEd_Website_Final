@@ -1,8 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { submitHomepageAssessment } from "@/services/leads"
-import { sendEmailNotification } from "@/services/notify"
 export default function HeroForm() {
   const [parentName, setParentName] = useState("")
   const [phone, setPhone] = useState("")
@@ -20,6 +18,11 @@ export default function HeroForm() {
 
     try {
       setLoading(true)
+
+      const [{ submitHomepageAssessment }, { sendEmailNotification }] = await Promise.all([
+        import("@/services/leads"),
+        import("@/services/notify"),
+      ])
 
       // 1. Log entry metrics to Firestore with explicit context
       await submitHomepageAssessment({

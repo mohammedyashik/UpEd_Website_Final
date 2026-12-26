@@ -4,31 +4,31 @@ import { motion } from "framer-motion"
 
 const students = [
   {
-    image: "/images/results/student-1.png",
+    image: "/images/results/student-1.webp",
     name: "Arjun",
     score: "+32%",
     label: "Mathematics Improvement",
   },
   {
-    image: "/images/results/student-2.png",
+    image: "/images/results/student-2.webp",
     name: "Nivetha",
     score: "92%",
     label: "Consistency Score",
   },
   {
-    image: "/images/results/student-3.png",
+    image: "/images/results/student-3.webp",
     name: "Rahul",
     score: "+18%",
     label: "Board Exam Growth",
   },
   {
-    image: "/images/results/student-4.png",
+    image: "/images/results/student-4.webp",
     name: "Diya",
     score: "Top 5%",
     label: "Academic Rank",
   },
   {
-    image: "/images/results/student-5.png",
+    image: "/images/results/student-5.webp",
     name: "Aditya",
     score: "87%",
     label: "Assignment Completion",
@@ -138,6 +138,10 @@ export default function ResultsSection() {
                 <img
                   src={student.image}
                   alt={student.name}
+                  width={720}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
                   className="
                     h-[360px]
                     w-full

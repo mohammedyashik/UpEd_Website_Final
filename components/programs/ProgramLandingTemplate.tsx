@@ -152,8 +152,13 @@ useEffect(() => {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-[32px] border border-white/10 bg-zinc-950 shadow-2xl">
               <img
-                src="/images/testimonials/family-success.jpg"
+                src="/images/testimonials/family-success.webp"
                 alt="UpEd Student Success"
+                width={1200}
+                height={675}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="w-full h-[320px] sm:h-[420px] lg:h-[620px] object-cover"
               />
             </div>
@@ -363,35 +368,35 @@ useEffect(() => {
       {
         step: "01",
         title: "Assessment",
-        image: "/images/how-it-works/student-assessment.jpg",
+        image: "/images/how-it-works/student-assessment.webp",
         description:
           "Understand the student's current academic level.",
       },
       {
         step: "02",
         title: "Planning",
-        image: "/images/how-it-works/parent-concern.jpg",
+        image: "/images/how-it-works/parent-concern.webp",
         description:
           "Build a personalized learning roadmap.",
       },
       {
         step: "03",
         title: "Tutor Match",
-        image: "/images/how-it-works/mentor-profile.jpg",
+        image: "/images/how-it-works/mentor-profile.webp",
         description:
           "Assign the most suitable tutor.",
       },
       {
         step: "04",
         title: "Learning",
-        image: "/images/how-it-works/student-mentor.jpg",
+        image: "/images/how-it-works/student-mentor.webp",
         description:
           "Structured one-to-one classes begin.",
       },
       {
         step: "05",
         title: "Results",
-        image: "/images/how-it-works/mentor-parent-review.jpg",
+        image: "/images/how-it-works/mentor-parent-review.webp",
         description:
           "Track progress and improve outcomes.",
       },
@@ -403,6 +408,10 @@ useEffect(() => {
         <img
           src={item.image}
           alt={item.title}
+          width={1080}
+          height={608}
+          loading="lazy"
+          decoding="async"
           className="h-64 w-full object-cover"
         />
 
@@ -602,11 +611,12 @@ useEffect(() => {
 
             <tbody>
               {[
-                ["Subjects", "1", "2", "3+"],
-                ["Weekly Classes", "✓", "✓✓", "✓✓✓"],
-                ["Homework Support", "✓", "✓", "✓"],
-                ["Parent Reports", "Monthly", "Bi-Weekly", "Weekly"],
-                ["Test Series", "Basic", "Full", "Advanced"],
+                ["Classes / Month", "8", "16", "24"],
+                ["Concept Classes", "4", "8", "12"],
+                ["Doubt Sessions", "2", "4", "6"],
+                ["Assessments", "2", "4", "6"],
+                ["Subjects Covered", "1", "2", "3+"],
+                ["Progress Reports", "Monthly", "Bi-Weekly", "Weekly"],
                 ["Academic Mentor", "—", "✓", "✓"],
               ].map((row) => (
                 <tr key={row[0]} className="border-t border-white/10">
@@ -733,22 +743,108 @@ useEffect(() => {
                 </p>
               </div>
 
-              <div className="mt-6 space-y-3">
-                <div className="flex items-center gap-2 text-sm">
-                  <span>✓</span>
-                  <span>{plan.subjects}</span>
+              <div className="mt-6 space-y-4">
+                <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <p className="text-xs uppercase tracking-wider text-zinc-500">
+                    {plan.classes}
+                  </p>
+
+                  <p className="font-bold text-orange-400 mt-2 mb-3">
+                    Learning Structure
+                  </p>
+
+                  <div className="space-y-2 text-sm">
+                    {plan.classes.includes("8") && (
+                      <>
+                        <p>📘 4 Concept Classes</p>
+                        <p>❓ 2 Doubt Resolution Classes</p>
+                        <p>📝 2 Assessment & Review Classes</p>
+                      </>
+                    )}
+
+                    {plan.classes.includes("16") && (
+                      <>
+                        <p>📘 8 Concept Classes</p>
+                        <p>❓ 4 Doubt Resolution Classes</p>
+                        <p>📝 4 Assessment & Review Classes</p>
+                      </>
+                    )}
+
+                    {plan.classes.includes("24") && (
+                      <>
+                        <p>📘 12 Concept Classes</p>
+                        <p>❓ 6 Doubt Resolution Classes</p>
+                        <p>📝 6 Assessment & Review Classes</p>
+                      </>
+                    )}
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <span>✓</span>
-                  <span>{plan.classes}</span>
+
+                <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <p className="font-bold text-orange-400 mb-3">
+                    Subjects Available
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {gradeData.category === "foundation" && (
+                      <>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Mathematics</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">English</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Science</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Tamil / Hindi</span>
+                      </>
+                    )}
+
+                    {gradeData.category === "core" && (
+                      <>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Mathematics</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Science</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">English</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Social Science</span>
+                      </>
+                    )}
+
+                    {gradeData.category === "advance" && (
+                      <>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Mathematics</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Science</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">English</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Social Science</span>
+                      </>
+                    )}
+
+                    {gradeData.category === "elite" && (
+                      <>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Physics</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Chemistry</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Mathematics</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Biology</span>
+                        <span className="px-3 py-1 rounded-full bg-white/5 text-xs">Commerce</span>
+                      </>
+                    )}
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <span>✓</span>
-                  <span>Personalized One-to-One Learning</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <span>✓</span>
-                  <span>Regular Parent Updates</span>
+
+                <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <p className="font-bold text-orange-400 mb-3">
+                    Included Benefits
+                  </p>
+
+                  <div className="space-y-2 text-sm">
+                    {mode === "online" ? (
+                      <>
+                        <p>🎥 Class Recordings</p>
+                        <p>📊 Monthly Progress Reports</p>
+                        <p>💻 Digital Study Resources</p>
+                      </>
+                    ) : (
+                      <>
+                        <p>🏠 One-to-One Home Tuition</p>
+                        <p>👨‍🏫 Dedicated Tutor Matching</p>
+                        <p>📈 Parent Progress Updates</p>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -797,8 +893,12 @@ useEffect(() => {
 
           <div className="rounded-3xl border border-white/10 bg-zinc-950 overflow-hidden">
             <img
-              src="/images/students/Aarav.png"
+              src="/images/students/Aarav.webp"
               alt="Aarav"
+              width={720}
+              height={898}
+              loading="lazy"
+              decoding="async"
               className="w-full h-72 object-cover"
             />
 
@@ -847,8 +947,12 @@ useEffect(() => {
 
           <div className="rounded-3xl border border-white/10 bg-zinc-950 overflow-hidden">
             <img
-              src="/images/students/Saanvi.png"
+              src="/images/students/Saanvi.webp"
               alt="Saanvi"
+              width={720}
+              height={960}
+              loading="lazy"
+              decoding="async"
               className="w-full h-72 object-cover"
             />
 
@@ -897,8 +1001,12 @@ useEffect(() => {
 
           <div className="rounded-3xl border border-white/10 bg-zinc-950 overflow-hidden">
             <img
-              src="/images/students/Ishaan.png"
+              src="/images/students/Ishaan.webp"
               alt="Ishaan"
+              width={720}
+              height={900}
+              loading="lazy"
+              decoding="async"
               className="w-full h-72 object-cover"
             />
 

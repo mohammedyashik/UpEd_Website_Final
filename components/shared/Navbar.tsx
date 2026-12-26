@@ -16,8 +16,11 @@ export default function Navbar() {
         {/* BRAND IDENTITY LOGO */}
         <Link href="/" className="flex items-center">
           <img
-            src="/logos/uped-logo.png"
+            src="/logos/uped-logo.webp"
             alt="UpEd Logo"
+            width={40}
+            height={40}
+            decoding="async"
             className="h-10 w-auto object-contain"
           />
         </Link>

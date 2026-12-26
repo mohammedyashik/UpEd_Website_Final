@@ -60,25 +60,25 @@ export default function ProgramsPage() {
             {
               title: "Class 1–5",
               subtitle: "Build Strong Foundations",
-              image: "/images/program-page/class1-5.png",
+              image: "/images/program-page/class1-5.webp",
               classes: [1, 2, 3, 4, 5],
             },
             {
               title: "Class 6–8",
               subtitle: "Improve Understanding & Confidence",
-              image: "/images/program-page/class6-8.png",
+              image: "/images/program-page/class6-8.webp",
               classes: [6, 7, 8],
             },
             {
               title: "Class 9–10",
               subtitle: "Board Exam Preparation",
-              image: "/images/program-page/class9-10.png",
+              image: "/images/program-page/class9-10.webp",
               classes: [9, 10],
             },
             {
               title: "Class 11–12",
               subtitle: "Academic & Career Readiness",
-              image: "/images/program-page/class11-12.png",
+              image: "/images/program-page/class11-12.webp",
               classes: [11, 12],
             },
           ].map((item) => (

@@ -127,7 +127,7 @@ export default function CareersClient() {
 
             <div>
               <Image 
-                src="/images/careers/team-culture.jpg" 
+                src="/images/careers/team-culture.webp" 
                 alt="UpEd Team Culture" 
                 width={720}
                 height={540}

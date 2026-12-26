@@ -22,7 +22,7 @@ const vectorJourney = [
     name: "Vector Foundation™", 
     age: "Classes 6–8", 
     focus: "Build Strong PCM Foundations", 
-    img: "/images/programs/Learning-Journey.png", // Bound from your explorer view
+    img: "/images/programs/Learning-Journey.webp", // Bound from your explorer view
     description: "We help younger students master fundamental concepts before school pressure begins. Your child builds problem-solving habits, logical thinking skills, and academic confidence early on."
   },
   { 
@@ -31,7 +31,7 @@ const vectorJourney = [
     name: "Vector Advance™", 
     age: "Classes 9–10", 
     focus: "Competitive Aptitude & Logic", 
-    img: "/images/how-it-works/student-assessment.jpg", // Bound from your explorer view
+    img: "/images/how-it-works/student-assessment.webp", // Bound from your explorer view
     description: "Preparing students for advanced competitive concepts by strengthening math and physics foundations. We build the conceptual speed and mental stamina needed for the upcoming JEE journey."
   },
   { 
@@ -40,7 +40,7 @@ const vectorJourney = [
     name: "Vector Core™", 
     age: "Class 11", 
     focus: "JEE Foundation Tiers", 
-    img: "/images/programs/Assignment-Tracking.png", // Bound from your explorer view
+    img: "/images/programs/Assignment-Tracking.webp", // Bound from your explorer view
     description: "A focused deep dive into high-weightage topics across Physics, Chemistry, and Mathematics. Your child follows a step-by-step weekly milestone plan tailored to their exact learning pace."
   },
   { 
@@ -49,7 +49,7 @@ const vectorJourney = [
     name: "Vector Rank™", 
     age: "Class 12", 
     focus: "Exam Readiness & Revision", 
-    img: "/images/programs/Progress-Analytics.png", // Bound from your explorer view
+    img: "/images/programs/Progress-Analytics.webp", // Bound from your explorer view
     description: "Turning student effort into peak exam scores. We identify persistent mistakes through clear tracking logs, refining time-management and test-taking strategies right before the exams."
   },
   { 
@@ -58,7 +58,7 @@ const vectorJourney = [
     name: "Vector Elite™", 
     age: "Repeaters / Dropouts", 
     focus: "Premium Mentorship & Rank Mastery", 
-    img: "/images/how-it-works/student-mentor.jpg", // Bound from your explorer view
+    img: "/images/how-it-works/student-mentor.webp", // Bound from your explorer view
     description: "A comprehensive, high-intensity program designed for students dedicated to maximizing their final percentile. Focuses heavily on shortcuts, advanced problem analysis, and option elimination methods."
   }
 ]
@@ -143,8 +143,13 @@ export default function PremiumJeeFunnel() {
             <div className="absolute inset-0 bg-gradient-to-b from-orange-500/10 to-transparent rounded-[32px] blur-2xl opacity-40 pointer-events-none" />
             <div className="relative rounded-[32px] border border-white/10 overflow-hidden aspect-[4/3] bg-zinc-900 shadow-2xl">
               <img 
-                src="/images/hero/hero-student.png" 
+                src="/images/hero/hero-student.webp" 
                 alt="UpEd Student Hero Blueprint Workspace" 
+                width={1600}
+                height={900}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -273,7 +278,7 @@ export default function PremiumJeeFunnel() {
                 className="w-full rounded-[28px] border border-white/10 bg-white/[0.01] overflow-hidden flex flex-col justify-between font-sans shadow-2xl"
               >
                 <div className="aspect-[21/9] bg-zinc-950 relative overflow-hidden border-b border-white/10">
-                  <img src={vectorJourney[activeJourneyStep].img} alt="UpEd Pipeline Proof Visual" className="w-full h-full object-cover" />
+                  <img src={vectorJourney[activeJourneyStep].img} alt="UpEd Pipeline Proof Visual" width={1080} height={720} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
                 </div>
                 <div className="p-8 space-y-4 flex-grow flex flex-col justify-between">
@@ -343,14 +348,14 @@ export default function PremiumJeeFunnel() {
           
           <div className="grid gap-4 grid-cols-2 lg:grid-cols-4 items-stretch">
             {[
-              { label: "Anxious Student", img: "/images/results/student-1.png", desc: "Struggling without a clear study plan" },
-              { label: "Confident Learner", img: "/images/results/student-2.png", desc: "Following clear weekly milestones" },
-              { label: "Focused Aspirant", img: "/images/results/student-3.png", desc: "Fixing custom errors step-by-step" },
-              { label: "IIT Candidate", img: "/images/results/student-4.png", desc: "Completely ready for exam day" }
+              { label: "Anxious Student", img: "/images/results/student-1.webp", desc: "Struggling without a clear study plan" },
+              { label: "Confident Learner", img: "/images/results/student-2.webp", desc: "Following clear weekly milestones" },
+              { label: "Focused Aspirant", img: "/images/results/student-3.webp", desc: "Fixing custom errors step-by-step" },
+              { label: "IIT Candidate", img: "/images/results/student-4.webp", desc: "Completely ready for exam day" }
             ].map((step, i) => (
               <div key={i} className="border border-white/5 bg-black/30 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl">
                 <div className="aspect-square bg-zinc-950 overflow-hidden relative">
-                  <img src={step.img} alt={step.label} className="w-full h-full object-cover grayscale brightness-90 contrast-110" />
+                  <img src={step.img} alt={step.label} width={720} height={900} loading="lazy" decoding="async" className="w-full h-full object-cover grayscale brightness-90 contrast-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-4 text-xs font-bold text-orange-400 bg-black/60 px-2 py-0.5 rounded border border-white/10">{step.label}</span>
                 </div>

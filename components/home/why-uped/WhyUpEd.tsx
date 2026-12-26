@@ -8,31 +8,36 @@ const showcaseItems = [
     title: "Parent Dashboard",
     description:
       "Parents can track attendance, assignment completion, subject performance, and academic consistency in real time.",
-    image: "/images/programs/Parent-Dashboard.png", // 👈 Capital P and D
+    image: "/images/programs/Parent-Dashboard.webp",
+    thumb: "/images/programs/Parent-Dashboard-thumb.webp",
   },
   {
     title: "Assignment Tracking",
     description:
       "Structured assignment workflows ensure students stay disciplined, accountable, and academically active.",
-    image: "/images/programs/Assignment-Tracking.png", // 👈 Capital A and T
+    image: "/images/programs/Assignment-Tracking.webp",
+    thumb: "/images/programs/Assignment-Tracking-thumb.webp",
   },
   {
     title: "Learning Journey",
     description:
       "Students follow milestone-based academic growth paths designed to improve confidence and consistency.",
-    image: "/images/programs/Learning-Journey.png", // 👈 Capital L and J
+    image: "/images/programs/Learning-Journey.webp",
+    thumb: "/images/programs/Learning-Journey-thumb.webp",
   },
   {
     title: "Performance Analytics",
     description:
       "Advanced analytics help identify weak subjects, learning gaps, and improvement opportunities.",
-    image: "/images/programs/Progress-Analytics.png", // 👈 Capital P and A
+    image: "/images/programs/Progress-Analytics.webp",
+    thumb: "/images/programs/Progress-Analytics-thumb.webp",
   },
   {
     title: "Live Tutoring Experience",
     description:
       "Interactive mentor sessions create premium one-to-one learning experiences for students.",
-    image: "/images/programs/Tutor-Matching.png", // 👈 Capital T and M
+    image: "/images/programs/Tutor-Matching.webp",
+    thumb: "/images/programs/Tutor-Matching-thumb.webp",
   },
 ]
 
@@ -166,6 +171,10 @@ export default function WhyUpEd() {
                     <img
                       src={showcaseItems[activeIndex].image}
                       alt={showcaseItems[activeIndex].title}
+                      width={1080}
+                      height={720}
+                      loading="lazy"
+                      decoding="async"
                       className="
                         h-full
                         w-full
@@ -219,8 +228,12 @@ export default function WhyUpEd() {
                 >
 
                   <img
-                    src={item.image}
+                    src={item.thumb}
                     alt={item.title}
+                    width={110}
+                    height={72}
+                    loading="lazy"
+                    decoding="async"
                     className="
                       h-[72px]
                       w-[110px]

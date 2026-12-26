@@ -11,6 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://uped.in/madurai",
+      priority: 0.9,
+    },
+    {
       url: "https://uped.in/how-it-works",
       priority: 0.9,
     },
